@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Youssef & Nour — Engagement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,600&family=Cinzel:wght@400;500&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #faf8f4;
+  --burg: #7b1d2a;
+  --burg2: #5c1520;
+  --burg3: #9e2d3e;
+  --gold: #c4a35a;
+  --gold2: #e0c07a;
+  --text: #2a1515;
+  --text2: #5a3535;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'EB Garamond', serif;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ─── CURTAIN SCENE ─── */
+#curtain-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  pointer-events: none;
+}
+
+.curtain {
+  width: 50%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  transition: transform 1.6s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.curtain.left  { transform-origin: left center; }
+.curtain.right { transform-origin: right center; }
+
+.curtain.open.left  { transform: translateX(-100%); }
+.curtain.open.right { transform: translateX(100%); }
+
+.curtain svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ─── MAIN CONTENT ─── */
+#main {
+  opacity: 0;
+  transition: opacity 0.8s ease 0.4s;
+}
+#main.visible { opacity: 1; }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 24px;
+  background: var(--bg);
+  position: relative;
+}
+
+.invite-tag {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  color: var(--burg);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.hero-names {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(4.5rem, 16vw, 9rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--text);
+}
+.hero-names .amp {
+  display: block;
+  font-size: 0.5em;
+  color: var(--burg);
+  margin: 8px 0;
+}
+
+.hero-body {
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--text2);
+  max-width: 340px;
+  margin-top: 28px;
+  letter-spacing: 0.03em;
+}
+
+.scroll-down {
+  margin-top: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--burg);
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  animation: bob 2s ease infinite;
+}
+@keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+.scroll-down::after {
+  content: '';
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--burg), transparent);
+}
+
+/* ─── SECTION COMMON ─── */
+section {
+  padding: 120px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Section separator */
+section + section {
+  border-top: 1px solid rgba(123,29,42,0.08);
+}
+
+.section-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.4em;
+  color: var(--burg);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.section-script {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.4rem, 6vw, 3.5rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--text);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.burg-rule {
+  width: 60px;
+  height: 1px;
+  background: var(--burg);
+  margin: 20px auto;
+  opacity: 0.4;
+}
+
+/* ─── SCRATCH SECTION ─── */
+#scratch {
+  background: #fff;
+  min-height: 80vh;
+}
+
+.scratch-hint {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1rem, 3vw, 1.35rem);
+  letter-spacing: 0.18em;
+  color: var(--text2);
+  text-align: center;
+  font-style: italic;
+  margin-bottom: 48px;
+  line-height: 1.5;
+}
+
+/* Hand cursor hint */
+.hand-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 36px;
+  animation: handBounce 1.4s ease-in-out infinite;
+  pointer-events: none;
+}
+.hand-hint svg { width: 36px; height: 36px; }
+.hand-hint-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  color: var(--burg);
+  text-transform: uppercase;
+}
+@keyframes handBounce {
+  0%,100% { transform: translateX(0) rotate(-10deg); }
+  50%      { transform: translateX(18px) rotate(5deg); }
+}
+
+.scratch-row {
+  display: flex;
+  gap: clamp(16px, 4vw, 32px);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.scratch-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.scratch-circle {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: crosshair;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.scratch-reveal {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-style: italic;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  touch-action: none;
+}
+
+.scratch-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  color: var(--text2);
+  text-transform: uppercase;
+}
+
+/* revealed glow */
+.scratch-circle.done .scratch-reveal {
+  background: radial-gradient(circle, #fff9f0 0%, var(--bg) 100%);
+}
+
+/* date revealed message */
+#reveal-msg {
+  margin-top: 48px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: all 0.6s ease;
+  pointer-events: none;
+}
+#reveal-msg.show { opacity: 1; transform: none; }
+#reveal-msg p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  font-style: italic;
+  color: var(--burg);
+}
+
+/* ─── CONFETTI CANVAS ─── */
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ─── COUNTDOWN ─── */
+#countdown {
+  background: var(--bg);
+}
+
+.count-grid {
+  display: flex;
+  gap: clamp(20px, 4vw, 48px);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.count-box {
+  text-align: center;
+  min-width: 70px;
+}
+
+.count-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 300;
+  color: var(--text);
+  line-height: 1;
+  display: block;
+  position: relative;
+}
+
+.count-num::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: rgba(123,29,42,0.25);
+  margin-top: 6px;
+}
+
+.count-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  color: var(--text2);
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+.until-label {
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  color: var(--text2);
+  margin-top: 24px;
+  font-style: italic;
+}
+
+/* ─── VENUE ─── */
+#venue {
+  background: #fff;
+}
+
+.venue-card {
+  max-width: 460px;
+  width: 100%;
+  text-align: center;
+}
+
+.venue-sketch {
+  width: min(320px, 90%);
+  margin: 24px auto;
+  display: block;
+  opacity: 0.85;
+}
+
+.venue-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.2;
+  margin: 20px 0 12px;
+}
+
+.venue-address {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  color: var(--text2);
+  text-transform: uppercase;
+  line-height: 2;
+}
+
+.venue-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--burg);
+  margin-top: 20px;
+}
+
+.venue-map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 12px 24px;
+  border: 1px solid rgba(123,29,42,0.35);
+  color: var(--burg);
+  font-family: 'Cinzel', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.venue-map-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--burg);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.venue-map-btn:hover::before { transform: scaleX(1); }
+.venue-map-btn:hover { color: #fff; }
+.venue-map-btn span, .venue-map-btn svg { position: relative; z-index: 1; }
+
+/* ─── WISHES SECTION ─── */
+#wishes {
+  background: #fff;
+  padding: 80px 24px 100px;
+}
+
+.wishes-sub {
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--text2);
+  text-align: center;
+  max-width: 380px;
+  line-height: 1.8;
+  margin-bottom: 48px;
+}
+
+.wishes-form {
+  width: min(500px, 92%);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 64px;
+}
+
+.wf-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wf-group label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.4em;
+  color: var(--burg);
+  text-transform: uppercase;
+}
+
+.wf-group input,
+.wf-group textarea {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(123,29,42,0.2);
+  color: var(--text);
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  padding: 10px 0;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.3s;
+  resize: none;
+  cursor: text;
+}
+.wf-group input::placeholder,
+.wf-group textarea::placeholder { color: rgba(90,53,53,0.3); font-style: italic; }
+.wf-group input:focus,
+.wf-group textarea:focus { border-color: var(--burg); }
+.wf-group textarea { height: 90px; }
+
+.wf-btn {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: 1px solid var(--burg);
+  color: var(--burg);
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.wf-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--burg);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.wf-btn:hover::before { transform: scaleX(1); }
+.wf-btn:hover { color: #fff; }
+.wf-btn span, .wf-btn svg { position: relative; z-index: 1; }
+
+/* ── WISHES WALL ── */
+.wishes-wall {
+  width: min(700px, 92%);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.wish-card {
+  background: var(--bg);
+  border: 1px solid rgba(123,29,42,0.12);
+  padding: 24px 20px 20px;
+  position: relative;
+  animation: wishIn 0.5s ease forwards;
+  opacity: 0;
+}
+
+@keyframes wishIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+.wish-card::before {
+  content: '✦';
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 0.6rem;
+  color: var(--gold);
+  opacity: 0.6;
+}
+
+.wish-name {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--burg);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.wish-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.wishes-empty {
+  grid-column: 1/-1;
+  text-align: center;
+  font-style: italic;
+  color: rgba(90,53,53,0.35);
+  font-size: 0.9rem;
+  padding: 20px 0;
+}
+
+/* ─── REVEAL ANIMATIONS ─── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible { opacity: 1; transform: none; }
+
+/* ─── MOBILE ─── */
+@media (max-width: 480px) {
+  .scratch-circle { width: 90px; height: 90px; }
+  .scratch-reveal { font-size: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- CONFETTI -->
+<canvas id="confetti-canvas"></canvas>
+
+<!-- CURTAINS -->
+<div id="curtain-scene">
+  <div class="curtain left" id="curtL">
+    <svg viewBox="0 0 400 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="cg1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#4a0e18"/>
+          <stop offset="15%" stop-color="#7b1d2a"/>
+          <stop offset="30%" stop-color="#9e2d3e"/>
+          <stop offset="45%" stop-color="#7b1d2a"/>
+          <stop offset="60%" stop-color="#c44055"/>
+          <stop offset="72%" stop-color="#8a2030"/>
+          <stop offset="85%" stop-color="#6a1520"/>
+          <stop offset="100%" stop-color="#3a0a12"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="900" fill="url(#cg1)"/>
+      <!-- Fold lines -->
+      <line x1="40" y1="0" x2="30" y2="900" stroke="rgba(255,255,255,0.06)" stroke-width="8"/>
+      <line x1="80" y1="0" x2="90" y2="900" stroke="rgba(0,0,0,0.15)" stroke-width="6"/>
+      <line x1="130" y1="0" x2="120" y2="900" stroke="rgba(255,255,255,0.05)" stroke-width="10"/>
+      <line x1="170" y1="0" x2="180" y2="900" stroke="rgba(0,0,0,0.12)" stroke-width="5"/>
+      <line x1="220" y1="0" x2="210" y2="900" stroke="rgba(255,255,255,0.07)" stroke-width="9"/>
+      <line x1="265" y1="0" x2="275" y2="900" stroke="rgba(0,0,0,0.1)" stroke-width="6"/>
+      <line x1="310" y1="0" x2="300" y2="900" stroke="rgba(255,255,255,0.05)" stroke-width="8"/>
+      <line x1="355" y1="0" x2="365" y2="900" stroke="rgba(0,0,0,0.08)" stroke-width="5"/>
+      <!-- Top gathered fabric -->
+      <path d="M0,0 Q20,40 40,20 Q60,0 80,30 Q100,0 120,25 Q140,0 160,35 Q180,5 200,30 Q220,0 240,28 Q260,5 280,32 Q300,2 320,28 Q340,0 360,30 Q380,5 400,20 L400,0 Z" fill="#3a0a12" opacity="0.7"/>
+      <!-- Gold trim at right edge -->
+      <rect x="385" y="0" width="15" height="900" fill="url(#goldtrim)"/>
+      <defs>
+        <linearGradient id="goldtrim" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="rgba(180,140,60,0)"/>
+          <stop offset="60%" stop-color="rgba(200,160,70,0.4)"/>
+          <stop offset="100%" stop-color="rgba(220,180,80,0.7)"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+  <div class="curtain right" id="curtR">
+    <svg viewBox="0 0 400 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="cg2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#3a0a12"/>
+          <stop offset="15%" stop-color="#6a1520"/>
+          <stop offset="28%" stop-color="#8a2030"/>
+          <stop offset="40%" stop-color="#c44055"/>
+          <stop offset="55%" stop-color="#7b1d2a"/>
+          <stop offset="70%" stop-color="#9e2d3e"/>
+          <stop offset="85%" stop-color="#7b1d2a"/>
+          <stop offset="100%" stop-color="#4a0e18"/>
+        </linearGradient>
+        <linearGradient id="goldtrim2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="rgba(220,180,80,0.7)"/>
+          <stop offset="40%" stop-color="rgba(200,160,70,0.4)"/>
+          <stop offset="100%" stop-color="rgba(180,140,60,0)"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="900" fill="url(#cg2)"/>
+      <line x1="45" y1="0" x2="35" y2="900" stroke="rgba(0,0,0,0.08)" stroke-width="5"/>
+      <line x1="90" y1="0" x2="100" y2="900" stroke="rgba(255,255,255,0.05)" stroke-width="8"/>
+      <line x1="135" y1="0" x2="125" y2="900" stroke="rgba(0,0,0,0.12)" stroke-width="6"/>
+      <line x1="180" y1="0" x2="190" y2="900" stroke="rgba(255,255,255,0.07)" stroke-width="9"/>
+      <line x1="230" y1="0" x2="220" y2="900" stroke="rgba(0,0,0,0.1)" stroke-width="5"/>
+      <line x1="275" y1="0" x2="285" y2="900" stroke="rgba(255,255,255,0.06)" stroke-width="8"/>
+      <line x1="320" y1="0" x2="310" y2="900" stroke="rgba(0,0,0,0.15)" stroke-width="6"/>
+      <line x1="365" y1="0" x2="375" y2="900" stroke="rgba(255,255,255,0.05)" stroke-width="10"/>
+      <path d="M0,20 Q20,5 40,30 Q60,2 80,28 Q100,5 120,32 Q140,0 160,28 Q180,5 200,30 Q220,0 240,25 Q260,5 280,35 Q300,0 320,30 Q340,0 360,25 Q380,40 400,0 L400,0 L0,0 Z" fill="#3a0a12" opacity="0.7"/>
+      <rect x="0" y="0" width="15" height="900" fill="url(#goldtrim2)"/>
+    </svg>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="main">
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <p class="invite-tag">You Are Cordially Invited To Celebrate The Engagement Of</p>
+
+    <div class="hero-names">
+      Youssef
+      <span class="amp">&amp;</span>
+      Nour
+    </div>
+
+    <p class="hero-body">
+      We would like to invite you to celebrate with us<br>
+      the most special day of our lives.<br>
+      It would be an honour to have you present<br>
+      at this important moment.
+    </p>
+
+    <div class="scroll-down">Scroll</div>
+  </section>
+
+  <!-- ── SCRATCH ── -->
+  <section id="scratch">
+    <p class="section-eyebrow fade-up">Save The Date</p>
+    <h2 class="section-script fade-up">Reveal</h2>
+    <p class="scratch-hint fade-up">Scratch all three circles<br>to discover the date</p>
+
+    <div class="hand-hint fade-up">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 6 C20 6 20 18 20 20" stroke="#7b1d2a" stroke-width="2" stroke-linecap="round"/>
+        <path d="M15 10 C15 10 15 20 15 22" stroke="#7b1d2a" stroke-width="2" stroke-linecap="round"/>
+        <path d="M25 11 C25 11 25 21 25 23" stroke="#7b1d2a" stroke-width="2" stroke-linecap="round"/>
+        <path d="M30 14 C30 14 30 23 30 25" stroke="#7b1d2a" stroke-width="2" stroke-linecap="round"/>
+        <path d="M15 22 C15 22 13 26 13 28 C13 33 17 35 22 35 C27 35 31 32 31 27 L31 25 L30 22 L25 23 L20 20 L15 22 Z" stroke="#7b1d2a" stroke-width="1.5" fill="rgba(123,29,42,0.08)" stroke-linejoin="round"/>
+      </svg>
+      <span class="hand-hint-label">Scratch Here</span>
+    </div>
+
+    <div class="scratch-row fade-up">
+      <!-- Day -->
+      <div class="scratch-wrap">
+        <div class="scratch-circle" id="sc0">
+          <div class="scratch-reveal" id="sr0">2</div>
+          <canvas class="scratch-canvas" id="cv0"></canvas>
+        </div>
+        <span class="scratch-label">Day</span>
+      </div>
+      <!-- Month -->
+      <div class="scratch-wrap">
+        <div class="scratch-circle" id="sc1">
+          <div class="scratch-reveal" id="sr1">4</div>
+          <canvas class="scratch-canvas" id="cv1"></canvas>
+        </div>
+        <span class="scratch-label">Month</span>
+      </div>
+      <!-- Year -->
+      <div class="scratch-wrap">
+        <div class="scratch-circle" id="sc2">
+          <div class="scratch-reveal" id="sr2">2026</div>
+          <canvas class="scratch-canvas" id="cv2"></canvas>
+        </div>
+        <span class="scratch-label">Year</span>
+      </div>
+    </div>
+
+    <div id="reveal-msg">
+      <p>We're getting engaged!</p>
+    </div>
+  </section>
+
+  <!-- ── COUNTDOWN ── -->
+  <section id="countdown">
+    <p class="section-eyebrow fade-up">Counting Down</p>
+    <div class="count-grid fade-up">
+      <div class="count-box"><span class="count-num" id="cd-d">00</span><p class="count-label">Days</p></div>
+      <div class="count-box"><span class="count-num" id="cd-h">00</span><p class="count-label">Hours</p></div>
+      <div class="count-box"><span class="count-num" id="cd-m">00</span><p class="count-label">Min</p></div>
+      <div class="count-box"><span class="count-num" id="cd-s">00</span><p class="count-label">Sec</p></div>
+    </div>
+    <p class="until-label fade-up">until the big day</p>
+  </section>
+
+  <!-- ── VENUE ── -->
+  <section id="venue">
+    <p class="section-eyebrow fade-up">The Celebration Will Take Place At</p>
+    <div class="venue-card fade-up">
+
+      <!-- Sketch building SVG -->
+      <svg class="venue-sketch" viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#2a1515" stroke-width="0.9" fill="none" opacity="0.75">
+          <!-- Ground -->
+          <line x1="20" y1="200" x2="380" y2="200"/>
+          <!-- Main building body -->
+          <rect x="60" y="80" width="280" height="120"/>
+          <!-- Roof / pediment -->
+          <polyline points="50,80 200,30 350,80"/>
+          <!-- Columns -->
+          <line x1="100" y1="80" x2="100" y2="200"/>
+          <line x1="140" y1="80" x2="140" y2="200"/>
+          <line x1="180" y1="80" x2="180" y2="200"/>
+          <line x1="220" y1="80" x2="220" y2="200"/>
+          <line x1="260" y1="80" x2="260" y2="200"/>
+          <line x1="300" y1="80" x2="300" y2="200"/>
+          <!-- Windows -->
+          <rect x="78" y="100" width="30" height="40"/>
+          <rect x="292" y="100" width="30" height="40"/>
+          <!-- Central door arch -->
+          <path d="M175,200 L175,140 Q200,120 225,140 L225,200"/>
+          <!-- Triangular pediment detail -->
+          <line x1="90" y1="58" x2="310" y2="58"/>
+          <!-- Stars in pediment -->
+          <circle cx="160" cy="52" r="2" fill="#2a1515"/>
+          <circle cx="200" cy="45" r="2.5" fill="#2a1515"/>
+          <circle cx="240" cy="52" r="2" fill="#2a1515"/>
+          <!-- Steps -->
+          <line x1="40" y1="207" x2="360" y2="207"/>
+          <line x1="30" y1="213" x2="370" y2="213"/>
+          <!-- Small windows upper -->
+          <rect x="112" y="90" width="16" height="12" rx="8" ry="8"/>
+          <rect x="272" y="90" width="16" height="12" rx="8" ry="8"/>
+          <!-- Trees -->
+          <line x1="30" y1="200" x2="30" y2="150"/>
+          <ellipse cx="30" cy="140" rx="14" ry="18"/>
+          <line x1="370" y1="200" x2="370" y2="150"/>
+          <ellipse cx="370" cy="140" rx="14" ry="18"/>
+        </g>
+      </svg>
+
+      <h2 class="venue-name">Novotel<br></h2>
+      <p class="venue-address">
+        Cairo 6th of October<br>
+        CAIRO, EGYPT
+      </p>
+      <p class="venue-date">April 2, 2026</p>
+
+      <a class="venue-map-btn" href="https://maps.app.goo.gl/rJG69rSaownVme1B9" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+        <span>View Location</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── WISHES ── -->
+  <section id="wishes">
+    <p class="section-eyebrow fade-up">Leave A Message</p>
+    <h2 class="section-script fade-up">For The Couple</h2>
+    <p class="wishes-sub fade-up">Write your wishes for Youssef &amp; Nour — they'll cherish every word</p>
+
+    <div class="wishes-form fade-up">
+      <div class="wf-group">
+        <label>Your Name</label>
+        <input type="text" id="w-name" placeholder="Enter your name…">
+      </div>
+      <div class="wf-group">
+        <label>Your Message</label>
+        <textarea id="w-msg" placeholder="Write your wish for the couple…"></textarea>
+      </div>
+      <button class="wf-btn" onclick="submitWish()">
+        <span>Send My Wish</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <!-- Messages Wall -->
+    <div class="wishes-wall fade-up" id="wishes-wall"></div>
+  </section>
+
+</div><!-- /main -->
+
+<script>
+// ══════════════════════════════════════
+//  CURTAIN OPEN
+// ══════════════════════════════════════
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('curtL').classList.add('open');
+    document.getElementById('curtR').classList.add('open');
+    setTimeout(() => {
+      document.getElementById('main').classList.add('visible');
+    }, 800);
+  }, 800);
+});
+
+// ══════════════════════════════════════
+//  SCROLL REVEAL
+// ══════════════════════════════════════
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-up').forEach(el => revObs.observe(el));
+
+// ══════════════════════════════════════
+//  COUNTDOWN
+// ══════════════════════════════════════
+const wDate = new Date('2026-04-02T19:00:00');
+function tickCD() {
+  const diff = wDate - Date.now();
+  if (diff <= 0) return;
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-d').textContent = String(d).padStart(2,'0');
+  document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+}
+tickCD();
+setInterval(tickCD, 1000);
+
+// ══════════════════════════════════════
+//  SCRATCH CARDS
+// ══════════════════════════════════════
+const SCRATCH_COUNT = 3;
+let scratchedCount = 0;
+const scratchDone = [false, false, false];
+
+function initScratch(idx) {
+  const circle = document.getElementById('sc' + idx);
+  const canvas = document.getElementById('cv' + idx);
+  const size = circle.offsetWidth || 110;
+  canvas.width  = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  // Gold metallic gradient cover
+  const grad = ctx.createRadialGradient(size/2, size/3, size*0.05, size/2, size/2, size*0.6);
+  grad.addColorStop(0,   '#e8d08a');
+  grad.addColorStop(0.3, '#c4a35a');
+  grad.addColorStop(0.6, '#a8823a');
+  grad.addColorStop(0.8, '#d4b060');
+  grad.addColorStop(1,   '#8a6020');
+  ctx.beginPath();
+  ctx.arc(size/2, size/2, size/2, 0, Math.PI * 2);
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // Shine
+  const shine = ctx.createLinearGradient(0, 0, size, size);
+  shine.addColorStop(0,   'rgba(255,255,255,0.35)');
+  shine.addColorStop(0.4, 'rgba(255,255,255,0)');
+  shine.addColorStop(1,   'rgba(255,255,255,0.1)');
+  ctx.fillStyle = shine;
+  ctx.beginPath();
+  ctx.arc(size/2, size/2, size/2, 0, Math.PI * 2);
+  ctx.fill();
+
+  let scratching = false;
+  let totalPixels = 0;
+  let revealedPixels = 0;
+
+  function getPos(e) {
+    const r = canvas.getBoundingClientRect();
+    if (e.touches) {
+      return { x: e.touches[0].clientX - r.left, y: e.touches[0].clientY - r.top };
+    }
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+
+  function scratch(x, y) {
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(x, y, 20, 0, Math.PI * 2);
+    ctx.fill();
+    checkReveal();
+  }
+
+  function checkReveal() {
+    if (scratchDone[idx]) return;
+    const data = ctx.getImageData(0, 0, size, size).data;
+    let transparent = 0;
+    for (let i = 3; i < data.length; i += 4) {
+      if (data[i] < 128) transparent++;
+    }
+    const total = (size * size);
+    if (transparent / total > 0.45) {
+      scratchDone[idx] = true;
+      // Fully clear the canvas so date shows completely
+      ctx.clearRect(0, 0, size, size);
+      canvas.style.pointerEvents = 'none';
+      circle.classList.add('done');
+      scratchedCount++;
+      if (scratchedCount === SCRATCH_COUNT) {
+        setTimeout(celebrate, 300);
+      }
+    }
+  }
+
+  canvas.addEventListener('mousedown',  e => { scratching = true; scratch(...Object.values(getPos(e))); });
+  canvas.addEventListener('mousemove',  e => { if (scratching) scratch(...Object.values(getPos(e))); });
+  canvas.addEventListener('mouseup',    () => scratching = false);
+  canvas.addEventListener('mouseleave', () => scratching = false);
+  canvas.addEventListener('touchstart', e => { e.preventDefault(); scratching = true; const p = getPos(e); scratch(p.x, p.y); }, { passive: false });
+  canvas.addEventListener('touchmove',  e => { e.preventDefault(); if (scratching) { const p = getPos(e); scratch(p.x, p.y); } }, { passive: false });
+  canvas.addEventListener('touchend',   () => scratching = false);
+}
+
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    initScratch(0);
+    initScratch(1);
+    initScratch(2);
+  }, 2000);
+});
+
+// ══════════════════════════════════════
+//  CONFETTI
+// ══════════════════════════════════════
+function celebrate() {
+  document.getElementById('reveal-msg').classList.add('show');
+  launchConfetti();
+}
+
+const confCanvas = document.getElementById('confetti-canvas');
+const confCtx = confCanvas.getContext('2d');
+confCanvas.width  = window.innerWidth;
+confCanvas.height = window.innerHeight;
+window.addEventListener('resize', () => {
+  confCanvas.width  = window.innerWidth;
+  confCanvas.height = window.innerHeight;
+});
+
+let confPieces = [];
+let confRunning = false;
+
+function launchConfetti() {
+  confPieces = [];
+  const colors = ['#7b1d2a','#c4a35a','#e8d08a','#5c1520','#9e2d3e','#d4b060','#faf8f4'];
+  for (let i = 0; i < 120; i++) {
+    confPieces.push({
+      x: Math.random() * confCanvas.width,
+      y: -10 - Math.random() * 200,
+      w: 6 + Math.random() * 10,
+      h: 4 + Math.random() * 6,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rot: Math.random() * Math.PI * 2,
+      vx: (Math.random() - 0.5) * 3,
+      vy: 2 + Math.random() * 4,
+      vr: (Math.random() - 0.5) * 0.2,
+      life: 1
+    });
+  }
+  if (!confRunning) {
+    confRunning = true;
+    animConf();
+  }
+}
+
+function animConf() {
+  confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+  let alive = false;
+  confPieces.forEach(p => {
+    p.x  += p.vx;
+    p.y  += p.vy;
+    p.rot += p.vr;
+    if (p.y < confCanvas.height + 20) {
+      alive = true;
+      confCtx.save();
+      confCtx.translate(p.x, p.y);
+      confCtx.rotate(p.rot);
+      confCtx.fillStyle = p.color;
+      confCtx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      confCtx.restore();
+    }
+  });
+  if (alive) requestAnimationFrame(animConf);
+  else { confRunning = false; confCtx.clearRect(0,0,confCanvas.width,confCanvas.height); }
+}
+
+// ══════════════════════════════════════
+//  WISHES — Firebase Realtime Database
+// ══════════════════════════════════════
+const FB_URL = 'https://engagement-63f76-default-rtdb.firebaseio.com/wishes';
+
+let wishes = [];
+
+async function loadWishes() {
+  try {
+    const res  = await fetch(FB_URL + '.json');
+    const data = await res.json();
+    if (data) {
+      wishes = Object.values(data);
+    } else {
+      wishes = [];
+    }
+    renderWishes();
+  } catch(e) {
+    console.error('Load failed', e);
+  }
+}
+
+async function saveWish(name, msg) {
+  await fetch(FB_URL + '.json', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, msg, time: Date.now() })
+  });
+}
+
+function renderWishes() {
+  const wall = document.getElementById('wishes-wall');
+  wall.innerHTML = '';
+  if (wishes.length === 0) {
+    wall.innerHTML = '<p class="wishes-empty">Be the first to leave a wish ♡</p>';
+    return;
+  }
+  wishes.slice().reverse().forEach(w => {
+    const card = document.createElement('div');
+    card.className = 'wish-card';
+    card.innerHTML = `<p class="wish-name">${escHtml(w.name)}</p><p class="wish-text">${escHtml(w.msg)}</p>`;
+    wall.appendChild(card);
+  });
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+async function submitWish() {
+  const name = document.getElementById('w-name').value.trim();
+  const msg  = document.getElementById('w-msg').value.trim();
+  if (!name || !msg) { alert('Please enter your name and message ♡'); return; }
+
+  const btn = document.querySelector('.wf-btn');
+  btn.disabled = true;
+  btn.querySelector('span').textContent = 'Sending…';
+
+  await saveWish(name, msg);
+  await loadWishes();
+
+  document.getElementById('w-name').value = '';
+  document.getElementById('w-msg').value  = '';
+  btn.disabled = false;
+  btn.querySelector('span').textContent = 'Send My Wish';
+
+  setTimeout(() => {
+    document.getElementById('wishes-wall').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 100);
+}
+
+// Load all wishes on page open
+loadWishes();
+</script>
+</body>
+</html>
